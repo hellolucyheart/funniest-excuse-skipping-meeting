@@ -37,8 +37,12 @@ def validate(text: str) -> None:
     for phrase in BANNED_PHRASES:
         if phrase in lowered:
             raise ValueError(f"entry leans on a banned cliche: {phrase!r}")
-    if "\n" in text:
+    if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
+    if text != text.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
+        raise ValueError("entry must not contain control characters")
 
 
 def main() -> int:
